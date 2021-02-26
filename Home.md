@@ -1,5 +1,23 @@
 Welcome to the variants2genes wiki!
 
+## Pipeline Outline
+
+    variants2genes are a set of bash scripts that address (based on several well-known genomic tools) case associated variants (with correspondent genes) 
+between two matched samples from RNA-seq/WES/WGS data. The pipeline generates genome-wide plots of coverage between the two samples as initial inspection, and detect alleles present in the case sample (but not substantially present in the control) by calling variants and intersecting the correspondent genes using intersecting the output from bcftools and strelka somatic variant calling: https://github.com/Illumina/strelka. This resource could be useful in the Normal/Tumor comparison analysis, haplotype analysis, characterization of substrains, among other scenarios.
+The pipeline is implemented in the BASH/R enviroment and is available for several organism models such as Human, Mouse, Rat and Chicken.
+
+Pipeline Outline:
+
+```
+1) Call variants in Control and Case samples using bcftools mpileup.
+2) Filter these variants using vcflib and bedtools (mainly to correct coverage artifacts)
+3) Call germline and somatic variants in both samples using Strelka2 variant caller.
+4) Intersect (using --invert flag) strelka germline variants with bcftools filtered variants. 
+
+- The output from these steps will output case-linked variants and correspondent genes. 
+- Case-linked somatic variants and case-linked INDELs were be also reported.
+```
+
 ## Dependence installation details
 
 - In linux-based systems, with sudo privileges, users can install all dependences as follows:

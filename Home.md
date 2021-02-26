@@ -4,7 +4,7 @@ Welcome to the variants2genes wiki!
 
 - In linux-based systems, with sudo privileges, users can install all dependences as follows:
 
-#### Obtaining and installing R (>=3.2.0)
+### Obtaining and installing R (>=3.2.0)
 See https://cran.r-project.org/sources.html for R installation in linux/ubuntu and windows. R version 3.2.3 comes from default in Ubuntu 16.04 LTS but users with older Ubuntu distributions must upgrade R. A way accomplish this can be the following:
 ```
 # Removing R from system

@@ -88,6 +88,15 @@ Old samtools version will not work. Users needs to install version up to date of
 # Preeliminars
 sudo apt-get install -y libbz2-dev 
 
+# htslib
+wget https://github.com/samtools/htslib/releases/download/1.15/htslib-1.15.tar.bz2
+bzip2 -d htslib-1.15.tar.bz2
+tar -xvf htslib-1.15.tar
+cd htslib-1.15/
+sudo ./configure --prefix=/usr/local/bin
+sudo make
+sudo make install
+
 # samtools
 wget https://github.com/samtools/samtools/releases/download/1.15/samtools-1.15.tar.bz2
 bzip2 -d samtools-1.15.tar.bz2
@@ -102,16 +111,6 @@ wget https://github.com/samtools/bcftools/releases/download/1.15/bcftools-1.15.t
 bzip2 -d bcftools-1.15.tar.bz2
 tar -xvf bcftools-1.15.tar
 cd bcftools-1.15
-sudo ./configure --prefix=/usr/local/bin
-sudo make
-sudo make install
-
-
-# htslib
-wget https://github.com/samtools/htslib/releases/download/1.15/htslib-1.15.tar.bz2
-bzip2 -d htslib-1.15.tar.bz2
-tar -xvf htslib-1.15.tar
-cd htslib-1.15/
 sudo ./configure --prefix=/usr/local/bin
 sudo make
 sudo make install

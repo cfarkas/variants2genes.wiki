@@ -96,6 +96,7 @@ cd htslib-1.15/
 sudo ./configure --prefix=/usr/local/bin
 sudo make
 sudo make install
+cd ..
 
 # samtools
 wget https://github.com/samtools/samtools/releases/download/1.15/samtools-1.15.tar.bz2
@@ -105,6 +106,7 @@ cd samtools-1.15/
 sudo ./configure --prefix=/usr/local/bin
 sudo make
 sudo make install
+cd ..
 
 # bcftools
 wget https://github.com/samtools/bcftools/releases/download/1.15/bcftools-1.15.tar.bz2

@@ -9,10 +9,11 @@ The pipeline requiere BASH/R enviroment and is available for several organism mo
 Pipeline Outline:
 
 ```
-1) Call variants in Control and Case samples using bcftools mpileup.
-2) Filter these variants using vcflib and bedtools (mainly to correct coverage artifacts)
-3) Call germline and somatic variants in both samples using Strelka2 variant caller.
-4) Intersect (using --invert flag) strelka germline variants with bcftools filtered variants. 
+1) Picard and GATK4 best practices preprocessing of BAM files : https://gatk.broadinstitute.org/hc/en-us/articles/360035531192-RNAseq-short-variant-discovery-SNPs-Indels-
+2) Call variants in Control and Case samples using bcftools mpileup.
+3) Filter these variants using vcflib and bedtools (mainly to correct coverage artifacts)
+4) Call germline and somatic variants in both samples using Strelka2 variant caller.
+5) Intersect (using --invert flag) strelka germline variants with bcftools filtered variants. 
 
 - The output from these steps will output case-linked variants and correspondent genes. 
 - Case-linked somatic variants and case-linked INDELs were be also reported.
@@ -22,7 +23,7 @@ Pipeline Outline:
 
 - In linux-based systems, with sudo privileges, users can install all dependences as follows:
 
-### Obtaining and installing R (>=3.2.0)
+### Obtaining and installing ```R (>=3.2.0)```
 See https://cran.r-project.org/sources.html for R installation in linux/ubuntu and windows. R version 3.2.3 comes from default in Ubuntu 16.04 LTS but users with older Ubuntu distributions must upgrade R. A way accomplish this can be the following:
 ```
 # Removing R from system
@@ -54,7 +55,7 @@ To check installation of these packages, open R and type:
 
 >library(dplyr)<br/>library(gridExtra)<br/>library(reshape2)<br/>library(ggplot2)<br/>
 
-### Obtaining and installing vcflib:
+### Obtaining and installing ```vcflib```:
 Clone vcflib folder in current directory:
 ```
 git clone --recursive git://github.com/vcflib/vcflib.git
@@ -75,7 +76,7 @@ sudo cp bin/* /usr/local/bin/
 # To check vcflib scripts, type vcf in terminal followed by TAB and display all posibilities
 ```
 
-### Obtaining and Installing BEDTools
+### Obtaining and Installing ```BEDTools```
 Complete instructions can be found in https://bedtools.readthedocs.io/en/latest/content/installation.html. Users with privileges can accomplish with sudo: 
 ```
 sudo apt-get install bedtools
@@ -118,19 +119,19 @@ sudo make
 sudo make install
 ```
 
-### Obtaining tabix (version >= 1.7, to decompress .vfc.gz files from bcftools output).
+### Obtaining ```tabix``` (version >= 1.7, to decompress .vfc.gz files from bcftools output).
 For detailed install, check here: http://wiki.wubrowse.org/How_to_install_tabix. User with root privileges can do: 
 ```
 sudo apt install tabix
 ```
 
-### Obtaining and installing Subread (for using featurecounts)
+### Obtaining and installing ```Subread``` (for using featurecounts)
 Complete instructions can be found in http://subread.sourceforge.net/. Users with privileges can accomplish with sudo: 
 ```
 sudo apt-get install subread
 ```
 
-### Obtaining SRA toolkit from ncbi (for downloading reads from GEO datasets).
+### Obtaining ```SRA toolkit``` from ncbi (for downloading reads from GEO datasets).
 ```
 wget https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/2.9.6/sratoolkit.2.9.6-ubuntu64.tar.gz
 gunzip sratoolkit.2.9.6-ubuntu64.tar.gz
@@ -138,10 +139,35 @@ tar -xvf sratoolkit.2.9.6-ubuntu64.tar
 sudo cp sratoolkit.2.9.6-ubuntu64/bin/fastq-dump /usr/local/bin/
 ```
 
-### Obtaining HISAT2 aligner (for aligning RNA-seq data).
+### Obtaining ```HISAT2``` aligner (for aligning RNA-seq data).
 for detailed install instructions check here: http://ccb.jhu.edu/software/hisat2/manual.shtml . The pre-compiled version for linux can be obtained from this webpage as follows: 
 ```
 wget ftp://ftp.ccb.jhu.edu/pub/infphilo/hisat2/downloads/hisat2-2.0.4-Linux_x86_64.zip
 unzip hisat2-2.0.4-Linux_x86_64.zip
 sudo cp hisat2-2.0.4/hisat2* /usr/local/bin/
+```
+
+### Obtaining ```Rust```, ```Cargo``` Rust Package and Install ```velociraptor```
+```
+# Install cmake : https://cmake.org/install/
+cd /mnt/sdb/
+wget https://github.com/Kitware/CMake/releases/download/v3.23.0/cmake-3.23.0.tar.gz
+gunzip cmake-3.23.0.tar.gz
+tar -xvf cmake-3.23.0.tar
+cd cmake-3.23.0/
+./bootstrap
+make
+make install
+sudo make install
+
+
+# Install Rust and Cargo
+cd --
+curl https://sh.rustup.rs -sSf | sh
+
+# To configure your current shell, run:
+source $HOME/.cargo/env
+
+# Install varlociraptor
+cargo install varlociraptor
 ```

@@ -150,7 +150,7 @@ sudo cp hisat2-2.0.4/hisat2* /usr/local/bin/
 ### Obtaining ```Rust```, ```Cargo``` Rust Package and Install ```velociraptor```
 ```
 # Install cmake : https://cmake.org/install/
-cd /mnt/sdb/
+cd --
 wget https://github.com/Kitware/CMake/releases/download/v3.23.0/cmake-3.23.0.tar.gz
 gunzip cmake-3.23.0.tar.gz
 tar -xvf cmake-3.23.0.tar
@@ -159,7 +159,6 @@ cd cmake-3.23.0/
 make
 make install
 sudo make install
-
 
 # Install Rust and Cargo
 cd --

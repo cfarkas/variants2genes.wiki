@@ -119,6 +119,39 @@ sudo make
 sudo make install
 ```
 
+### Obtaining and installing Freebayes and vcflib:
+Clone Freebayes folder in current directory: 
+```
+git clone --recursive git://github.com/ekg/freebayes.git
+
+# If this line not work, try:
+
+git config --global url.https://github.com/.insteadOf git://github.com/
+git clone --recursive git://github.com/ekg/freebayes.git
+
+#Enter Freebayes directory and make:
+cd freebayes
+make
+sudo make install
+sudo cp scripts/* /usr/local/bin/
+
+#To check installation, type in terminal:
+freebayes
+bamleftalign
+
+## Installing vcflib (in freebayes folder):
+
+cd vcflib
+make   
+
+#After make, binaries and scripts can be copied in /usr/local/bin with sudo. In vcflib/ directory:
+
+sudo cp scripts/* /usr/local/bin/
+sudo cp bin/* /usr/local/bin/
+
+#To check vcflib scripts, type vcf in terminal followed by TAB and display all posibilities
+```
+
 ### Obtaining ```tabix``` (version >= 1.7, to decompress .vfc.gz files from bcftools output).
 For detailed install, check here: http://wiki.wubrowse.org/How_to_install_tabix. User with root privileges can do: 
 ```

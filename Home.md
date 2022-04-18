@@ -24,7 +24,7 @@ Pipeline Outline:
 - In linux-based systems, with sudo privileges, users can install all dependences as follows:
 
 ### Obtaining and installing ```R (>=3.2.0)```
-See ```https://cran.r-project.org/sources.html``` for R installation in Linux/Ubuntu and Windows. ```R``` version 3.2.3 comes with default in Ubuntu >=16.04 LTS, so first check your R version before installing a new one. Users with older Ubuntu distributions must upgrade R. A way accomplish this can be the following:
+See ```https://cran.r-project.org/sources.html``` for R installation in Linux/Ubuntu and Windows. R version 3.2.3 comes with default in Ubuntu >=16.04 LTS, so first check your R version before installing a new one. Users with older Ubuntu distributions must upgrade R. A way accomplish this can be the following:
 ```
 # Removing R from system
 sudo apt-get remove r-base-core

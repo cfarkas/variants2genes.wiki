@@ -48,17 +48,22 @@ reshape2 >=1.4.2
 ggplot2 >=2.2.1 
 
 These packages can be installed in R (macOS/ubuntu) by opening R and typying:
-```install.packages("dplyr")
+
+```
+install.packages("dplyr")
 install.packages("gridExtra")
 install.packages("reshape2")
-install.packages("ggplot2")```
+install.packages("ggplot2")
+```
 
 To check installation of these packages, open R and type:
 
-```library(dplyr)
+```
+library(dplyr)
 library(gridExtra)
 library(reshape2)
-library(ggplot2)```
+library(ggplot2)
+```
 
 ### Obtaining and installing ```vcflib```:
 Clone vcflib folder in current directory:

@@ -48,8 +48,10 @@ reshape2 >=1.4.2
 ggplot2 >=2.2.1 
 
 These packages can be installed in R (macOS/ubuntu) by opening R and typying:
-```install.packages("dplyr")<br/>install.packages("gridExtra")<br/>install.packages("reshape2")<br/>install.packages("ggplot2")
-<br/>```
+```install.packages("dplyr")
+install.packages("gridExtra")
+install.packages("reshape2")
+install.packages("ggplot2")```
 
 To check installation of these packages, open R and type:
 

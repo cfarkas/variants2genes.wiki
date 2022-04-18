@@ -55,7 +55,10 @@ install.packages("ggplot2")```
 
 To check installation of these packages, open R and type:
 
->library(dplyr)<br/>library(gridExtra)<br/>library(reshape2)<br/>library(ggplot2)<br/>
+```library(dplyr)
+library(gridExtra)
+library(reshape2)
+library(ggplot2)```
 
 ### Obtaining and installing ```vcflib```:
 Clone vcflib folder in current directory:

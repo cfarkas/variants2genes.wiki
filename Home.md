@@ -190,7 +190,7 @@ unzip hisat2-2.0.4-Linux_x86_64.zip
 sudo cp hisat2-2.0.4/hisat2* /usr/local/bin/
 ```
 
-### Obtaining ```Rust```, ```Cargo``` Rust Package and Install ```velociraptor```
+### Obtaining ```Rust```, ```Cargo``` Rust Package and Install ```varlociraptor```
 ```
 # Install cmake : https://cmake.org/install/
 cd --

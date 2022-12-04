@@ -19,11 +19,11 @@ Pipeline Outline:
 - Case-linked somatic variants and case-linked INDELs were be also reported.
 ```
 
-## Dependence installation details
+### Dependence installation details
 
 - In linux-based systems, with sudo privileges, users can install all dependences as follows:
 
-### Obtaining and installing ```R (>=3.2.0)```
+#### Obtaining and installing ```R (>=3.2.0)```
 See ```https://cran.r-project.org/sources.html``` for R installation in Linux/Ubuntu and Windows. R version 3.2.3 comes with default in Ubuntu >=16.04 LTS, so first check your R version before installing a new one. Users with older Ubuntu distributions must upgrade R. A way accomplish this can be the following:
 ```
 # Removing R from system
@@ -65,7 +65,7 @@ library(reshape2)
 library(ggplot2)
 ```
 
-### Obtaining and installing ```vcflib```:
+#### Obtaining and installing ```vcflib```:
 Clone vcflib folder in current directory:
 ```
 git clone --recursive git://github.com/vcflib/vcflib.git
@@ -86,13 +86,13 @@ sudo cp bin/* /usr/local/bin/
 # To check vcflib scripts, type vcf in terminal followed by TAB and display all posibilities
 ```
 
-### Obtaining and Installing ```BEDTools```
+#### Obtaining and Installing ```BEDTools```
 Complete instructions can be found in https://bedtools.readthedocs.io/en/latest/content/installation.html. Users with privileges can accomplish with sudo: 
 ```
 sudo apt-get install bedtools
 ```
 
-### Obtaining and installing up-to-date SAMtools, bcftools and htslib (latest version=1.15, March 24, 2022)
+#### Obtaining and installing up-to-date SAMtools, bcftools and htslib (latest version=1.15, March 24, 2022)
 Old samtools version will not work. Users needs to install version up to date of these three packages. Users can first install htslib v1.15 and then samtools with bcftools v1.15, respectively. For downloading these packages, see https://github.com/samtools/samtools/releases/). The latter can be accomplish by downloading the three packages, decompressing it, and doing the following:
 
 ```
@@ -129,7 +129,7 @@ sudo make
 sudo make install
 ```
 
-### Obtaining and installing Freebayes and vcflib:
+#### Obtaining and installing Freebayes and vcflib:
 Clone Freebayes folder in current directory: 
 ```
 git clone --recursive git://github.com/ekg/freebayes.git
@@ -162,19 +162,19 @@ sudo cp bin/* /usr/local/bin/
 #To check vcflib scripts, type vcf in terminal followed by TAB and display all posibilities
 ```
 
-### Obtaining ```tabix``` (version >= 1.7, to decompress .vfc.gz files from bcftools output).
+#### Obtaining ```tabix``` (version >= 1.7, to decompress .vfc.gz files from bcftools output).
 For detailed install, check here: http://wiki.wubrowse.org/How_to_install_tabix. User with root privileges can do: 
 ```
 sudo apt install tabix
 ```
 
-### Obtaining and installing ```Subread``` (for using featurecounts)
+#### Obtaining and installing ```Subread``` (for using featurecounts)
 Complete instructions can be found in http://subread.sourceforge.net/. Users with privileges can accomplish with sudo: 
 ```
 sudo apt-get install subread
 ```
 
-### Obtaining ```SRA toolkit``` from ncbi (for downloading reads from GEO datasets).
+#### Obtaining ```SRA toolkit``` from ncbi (for downloading reads from GEO datasets).
 ```
 wget https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/2.9.6/sratoolkit.2.9.6-ubuntu64.tar.gz
 gunzip sratoolkit.2.9.6-ubuntu64.tar.gz
@@ -182,7 +182,7 @@ tar -xvf sratoolkit.2.9.6-ubuntu64.tar
 sudo cp sratoolkit.2.9.6-ubuntu64/bin/fastq-dump /usr/local/bin/
 ```
 
-### Obtaining ```HISAT2``` aligner (for aligning RNA-seq data).
+#### Obtaining ```HISAT2``` aligner (for aligning RNA-seq data).
 for detailed install instructions check here: http://ccb.jhu.edu/software/hisat2/manual.shtml . The pre-compiled version for linux can be obtained from this webpage as follows: 
 ```
 wget ftp://ftp.ccb.jhu.edu/pub/infphilo/hisat2/downloads/hisat2-2.0.4-Linux_x86_64.zip
@@ -190,7 +190,7 @@ unzip hisat2-2.0.4-Linux_x86_64.zip
 sudo cp hisat2-2.0.4/hisat2* /usr/local/bin/
 ```
 
-### Obtaining ```Rust```, ```Cargo``` Rust Package and Install ```varlociraptor```
+#### Obtaining ```Rust```, ```Cargo``` Rust Package and Install ```varlociraptor```
 ```
 # Install cmake : https://cmake.org/install/
 cd --
